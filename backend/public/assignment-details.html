@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Details - Universal Assignment Tracker</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/assignment-details.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <div class="logo-icon">📚</div>
+                        <span class="logo-text">Assignment Tracker</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button class="btn btn-outline" onclick="history.back()">← Back</button>
+                    <button class="btn btn-primary" id="editAssignment">Edit Assignment</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="breadcrumb">
+                <a href="dashboard.html">Dashboard</a>
+                <span class="separator">></span>
+                <a href="assignments.html">Assignments</a>
+                <span class="separator">></span>
+                <span>Physics Lab Report</span>
+            </div>
+
+            <div class="assignment-details-container">
+                <div class="assignment-header">
+                    <div class="assignment-title-section">
+                        <h1>Physics Lab Report</h1>
+                        <div class="assignment-badges">
+                            <div class="platform-badge microsoft">Teams</div>
+                            <div class="priority-badge high">High Priority</div>
+                            <div class="status-badge overdue">Overdue</div>
+                        </div>
+                    </div>
+                    
+                    <div class="assignment-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Subject:</span>
+                            <span class="meta-value">Physics</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Course:</span>
+                            <span class="meta-value">PHY-101</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Due Date:</span>
+                            <span class="meta-value overdue">December 25, 2024 at 11:59 PM</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Estimated Time:</span>
+                            <span class="meta-value">3 hours</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="main-details">
+                        <div class="details-section">
+                            <h3>Description</h3>
+                            <div class="description-content">
+                                <p>Complete the analysis of the pendulum experiment conducted in class. Your report should include:</p>
+                                <ul>
+                                    <li>Introduction to pendulum physics and theory</li>
+                                    <li>Methodology and experimental setup</li>
+                                    <li>Data analysis with graphs and calculations</li>
+                                    <li>Discussion of results and potential sources of error</li>
+                                    <li>Conclusion summarizing findings</li>
+                                </ul>
+                                <p><strong>Requirements:</strong></p>
+                                <ul>
+                                    <li>Minimum 1500 words</li>
+                                    <li>Include all raw data and calculations</li>
+                                    <li>At least 3 scientific references</li>
+                                    <li>Proper formatting with equations and graphs</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="details-section">
+                            <h3>Progress Tracking</h3>
+                            <div class="progress-container">
+                                <div class="progress-header">
+                                    <span class="progress-label">Overall Progress</span>
+                                    <span class="progress-percentage">60%</span>
+                                </div>
+                                <div class="progress-bar large">
+                                    <div class="progress" style="width: 60%"></div>
+                                </div>
+                                
+                                <div class="progress-checklist">
+                                    <div class="checklist-item completed">
+                                        <input type="checkbox" checked>
+                                        <span class="checkmark"></span>
+                                        <span class="item-text">Research pendulum theory</span>
+                                    </div>
+                                    <div class="checklist-item completed">
+                                        <input type="checkbox" checked>
+                                        <span class="checkmark"></span>
+                                        <span class="item-text">Analyze experimental data</span>
+                                    </div>
+                                    <div class="checklist-item completed">
+                                        <input type="checkbox" checked>
+                                        <span class="checkmark"></span>
+                                        <span class="item-text">Create graphs and charts</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <input type="checkbox">
+                                        <span class="checkmark"></span>
+                                        <span class="item-text">Write introduction and methodology</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <input type="checkbox">
+                                        <span class="checkmark"></span>
+                                        <span class="item-text">Complete analysis section</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <input type="checkbox">
+                                        <span class="checkmark"></span>
+                                        <span class="item-text">Final review and formatting</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="details-section">
+                            <h3>Attachments & Resources</h3>
+                            <div class="attachments-grid">
+                                <div class="attachment-item">
+                                    <div class="attachment-icon">📄</div>
+                                    <div class="attachment-info">
+                                        <div class="attachment-name">Lab_Instructions.pdf</div>
+                                        <div class="attachment-size">2.3 MB</div>
+                                    </div>
+                                    <button class="btn btn-outline btn-sm">Download</button>
+                                </div>
+                                
+                                <div class="attachment-item">
+                                    <div class="attachment-icon">📊</div>
+                                    <div class="attachment-info">
+                                        <div class="attachment-name">Experimental_Data.xlsx</div>
+                                        <div class="attachment-size">156 KB</div>
+                                    </div>
+                                    <button class="btn btn-outline btn-sm">Download</button>
+                                </div>
+                                
+                                <div class="attachment-item">
+                                    <div class="attachment-icon">🔗</div>
+                                    <div class="attachment-info">
+                                        <div class="attachment-name">Reference Material</div>
+                                        <div class="attachment-size">External Link</div>
+                                    </div>
+                                    <button class="btn btn-outline btn-sm">Open</button>
+                                </div>
+                            </div>
+
+                            <div class="upload-section">
+                                <h4>Submit Your Work</h4>
+                                <div class="upload-area">
+                                    <div class="upload-icon">📎</div>
+                                    <p>Drag and drop files here or <button class="upload-btn">browse</button></p>
+                                    <small>Supports PDF, DOC, DOCX up to 10MB</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="details-section">
+                            <h3>Notes & Comments</h3>
+                            <div class="notes-container">
+                                <div class="notes-header">
+                                    <h4>My Notes</h4>
+                                    <button class="btn btn-outline btn-sm" id="addNoteBtn">Add Note</button>
+                                </div>
+                                
+                                <div class="notes-list">
+                                    <div class="note-item">
+                                        <div class="note-timestamp">Dec 24, 2024 at 3:45 PM</div>
+                                        <div class="note-content">Remember to include error analysis section. Professor mentioned this is worth 20% of the grade.</div>
+                                        <div class="note-actions">
+                                            <button class="note-action">✏️</button>
+                                            <button class="note-action">🗑️</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="note-item">
+                                        <div class="note-timestamp">Dec 23, 2024 at 10:20 AM</div>
+                                        <div class="note-content">Found good reference paper on pendulum physics. Added to bibliography.</div>
+                                        <div class="note-actions">
+                                            <button class="note-action">✏️</button>
+                                            <button class="note-action">🗑️</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="add-note-form" style="display: none;">
+                                    <textarea placeholder="Add your note..." rows="3"></textarea>
+                                    <div class="form-actions">
+                                        <button class="btn btn-outline">Cancel</button>
+                                        <button class="btn btn-primary">Save Note</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="details-sidebar">
+                        <div class="action-buttons">
+                            <button class="btn btn-success btn-full" id="markCompleteBtn">Mark as Complete</button>
+                            <button class="btn btn-outline btn-full" id="editAssignmentBtn">Edit Assignment</button>
+                            <button class="btn btn-outline btn-full" id="duplicateBtn">Duplicate</button>
+                            <button class="btn btn-danger btn-full" id="deleteBtn">Delete Assignment</button>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <h4>Time Tracking</h4>
+                            <div class="time-stats">
+                                <div class="time-stat">
+                                    <span class="time-label">Time Spent:</span>
+                                    <span class="time-value">4h 30m</span>
+                                </div>
+                                <div class="time-stat">
+                                    <span class="time-label">Estimated:</span>
+                                    <span class="time-value">3h 00m</span>
+                                </div>
+                                <div class="time-stat">
+                                    <span class="time-label">Remaining:</span>
+                                    <span class="time-value">1h 30m</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-full" id="startTimerBtn">Start Timer</button>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <h4>Assignment Info</h4>
+                            <div class="info-list">
+                                <div class="info-item">
+                                    <span class="info-label">Created:</span>
+                                    <span class="info-value">Dec 20, 2024</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Last Modified:</span>
+                                    <span class="info-value">Dec 24, 2024</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Source:</span>
+                                    <span class="info-value">Microsoft Teams</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Assignment ID:</span>
+                                    <span class="info-value">#ASG-2024-1201</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <h4>Related Assignments</h4>
+                            <div class="related-assignments">
+                                <div class="related-item">
+                                    <div class="related-title">Chemistry Quiz Ch. 3</div>
+                                    <div class="related-meta">Due in 6 days</div>
+                                </div>
+                                <div class="related-item">
+                                    <div class="related-title">Math Homework Ch. 5</div>
+                                    <div class="related-meta">Due today</div>
+                                </div>
+                                <div class="related-item">
+                                    <div class="related-title">History Essay</div>
+                                    <div class="related-meta">Due in 3 days</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <h4>Quick Actions</h4>
+                            <div class="quick-actions">
+                                <button class="btn btn-outline btn-full">Set Reminder</button>
+                                <button class="btn btn-outline btn-full">Share Assignment</button>
+                                <button class="btn btn-outline btn-full">Export Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Timer Modal -->
+    <div class="modal" id="timerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Work Timer</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="timer-display">
+                    <div class="timer-time">00:00:00</div>
+                    <div class="timer-assignment">Physics Lab Report</div>
+                </div>
+                <div class="timer-controls">
+                    <button class="btn btn-primary" id="timerStart">Start</button>
+                    <button class="btn btn-outline" id="timerPause" disabled>Pause</button>
+                    <button class="btn btn-outline" id="timerStop" disabled>Stop</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/assignment-details.js"></script>
+</body>
+</html>

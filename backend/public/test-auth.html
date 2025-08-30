@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth Test - Universal Assignment Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            border: 1px solid #ddd;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .test-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 300px;
+        }
+        .test-form input, .test-form button {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        .test-form button {
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        .test-form button:hover {
+            background: #0056b3;
+        }
+        .results {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 3px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Authentication Test Page</h1>
+    <p>This page tests the login and registration functionality.</p>
+    
+    <div class="test-section">
+        <h2>Test Registration</h2>
+        <div class="test-form">
+            <input type="text" id="regName" placeholder="Full Name" value="Test User">
+            <input type="email" id="regEmail" placeholder="Email" value="test@example.com">
+            <input type="password" id="regPassword" placeholder="Password" value="password123">
+            <select id="regUserType">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+            </select>
+            <button onclick="testRegister()">Test Register</button>
+        </div>
+        <div id="registerResults" class="results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Login</h2>
+        <div class="test-form">
+            <input type="email" id="loginEmail" placeholder="Email" value="test@example.com">
+            <input type="password" id="loginPassword" placeholder="Password" value="password123">
+            <label>
+                <input type="checkbox" id="loginRemember"> Remember me
+            </label>
+            <button onclick="testLogin()">Test Login</button>
+        </div>
+        <div id="loginResults" class="results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Auth Status</h2>
+        <button onclick="testAuthStatus()">Check Auth Status</button>
+        <div id="authResults" class="results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Logout</h2>
+        <button onclick="testLogout()">Test Logout</button>
+        <div id="logoutResults" class="results"></div>
+    </div>
+
+    <!-- Include scripts -->
+    <script src="scripts/cache-buster.js"></script>
+    <script src="scripts/api/client.js"></script>
+    <script src="scripts/utils.js"></script>
+
+    <script>
+        function log(elementId, message) {
+            const element = document.getElementById(elementId);
+            const timestamp = new Date().toLocaleTimeString();
+            element.textContent += `[${timestamp}] ${message}\n`;
+        }
+
+        async function testRegister() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const userType = document.getElementById('regUserType').value;
+
+            log('registerResults', `Attempting to register: ${email}`);
+
+            try {
+                const response = await window.authAPI.register({
+                    name,
+                    email,
+                    password,
+                    userType
+                });
+                log('registerResults', `SUCCESS: ${JSON.stringify(response, null, 2)}`);
+            } catch (error) {
+                log('registerResults', `ERROR: ${error.message}`);
+                console.error('Register test error:', error);
+            }
+        }
+
+        async function testLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const remember = document.getElementById('loginRemember').checked;
+
+            log('loginResults', `Attempting to login: ${email} (remember: ${remember})`);
+
+            try {
+                const response = await window.authAPI.login({
+                    email,
+                    password,
+                    remember
+                });
+                log('loginResults', `SUCCESS: ${JSON.stringify(response, null, 2)}`);
+            } catch (error) {
+                log('loginResults', `ERROR: ${error.message}`);
+                console.error('Login test error:', error);
+            }
+        }
+
+        async function testAuthStatus() {
+            log('authResults', 'Checking authentication status...');
+
+            try {
+                const isAuth = await window.api.checkAuthStatus();
+                log('authResults', `Auth Status: ${isAuth}`);
+
+                if (isAuth) {
+                    const profile = await window.authAPI.getProfile();
+                    log('authResults', `Profile: ${JSON.stringify(profile, null, 2)}`);
+                }
+            } catch (error) {
+                log('authResults', `ERROR: ${error.message}`);
+                console.error('Auth status test error:', error);
+            }
+        }
+
+        async function testLogout() {
+            log('logoutResults', 'Attempting to logout...');
+
+            try {
+                await window.api.logout();
+                log('logoutResults', 'SUCCESS: Logged out');
+            } catch (error) {
+                log('logoutResults', `ERROR: ${error.message}`);
+                console.error('Logout test error:', error);
+            }
+        }
+
+        // Wait for scripts to load
+        window.addEventListener('load', () => {
+            log('authResults', 'Test page loaded. APIs available:');
+            log('authResults', `- window.api: ${!!window.api}`);
+            log('authResults', `- window.authAPI: ${!!window.authAPI}`);
+            log('authResults', `- window.utils: ${!!window.utils}`);
+        });
+    </script>
+</body>
+</html>

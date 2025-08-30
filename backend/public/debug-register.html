@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Registration - Universal Assignment Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .debug-section { border: 1px solid #ddd; margin: 20px 0; padding: 20px; border-radius: 5px; }
+        .debug-form { display: flex; flex-direction: column; gap: 10px; }
+        .debug-form input, .debug-form button { padding: 8px; border: 1px solid #ddd; border-radius: 3px; }
+        .debug-form button { background: #007bff; color: white; cursor: pointer; }
+        .debug-output { background: #f8f9fa; padding: 10px; border-radius: 3px; margin-top: 10px; 
+                       white-space: pre-wrap; font-family: monospace; max-height: 300px; overflow-y: auto; }
+        .error { color: red; } .success { color: green; } .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>Registration Debug Tool</h1>
+    
+    <div class="debug-section">
+        <h2>Test Database Connection</h2>
+        <button onclick="testDatabaseConnection()">Test Database Connection</button>
+        <div id="dbResults" class="debug-output"></div>
+    </div>
+
+    <div class="debug-section">
+        <h2>Test Registration API Directly</h2>
+        <div class="debug-form">
+            <input type="text" id="debugName" placeholder="Full Name" value="Test User">
+            <input type="email" id="debugEmail" placeholder="Email" value="abc@gmail.com">
+            <input type="password" id="debugPassword" placeholder="Password" value="123456">
+            <select id="debugUserType">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+            </select>
+            <button onclick="testDirectAPI()">Test Direct API Call</button>
+            <button onclick="testFormData()">Test Form Data Extraction</button>
+            <button onclick="clearOutput()">Clear Output</button>
+        </div>
+        <div id="debugOutput" class="debug-output">Ready to test...\n</div>
+    </div>
+
+    <script>
+        function log(message, type = 'info', elementId = 'debugOutput') {
+            const output = document.getElementById(elementId);
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type === 'error' ? 'error' : type === 'success' ? 'success' : 'info';
+            output.innerHTML += `<span class="${className}">[${timestamp}] ${message}</span>\n`;
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clearOutput() {
+            document.getElementById('debugOutput').innerHTML = 'Output cleared...\n';
+        }
+
+        async function testDatabaseConnection() {
+            log('=== DATABASE CONNECTION TEST ===', 'info', 'dbResults');
+            
+            try {
+                const response = await fetch('/health', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                log(`Health check response: ${JSON.stringify(data, null, 2)}`, 'info', 'dbResults');
+
+                if (response.ok) {
+                    log('✅ Server is running', 'success', 'dbResults');
+                } else {
+                    log('❌ Server health check failed', 'error', 'dbResults');
+                }
+
+            } catch (error) {
+                log(`💥 Connection error: ${error.message}`, 'error', 'dbResults');
+            }
+        }
+
+        async function testDirectAPI() {
+            const name = document.getElementById('debugName').value;
+            const email = document.getElementById('debugEmail').value;
+            const password = document.getElementById('debugPassword').value;
+            const userType = document.getElementById('debugUserType').value;
+
+            log('=== DIRECT API TEST ===');
+            log(`Testing with: name="${name}", email="${email}", password="${password}" (${password.length} chars), userType="${userType}"`);
+
+            const data = { name, email, password, userType };
+            log(`Request data: ${JSON.stringify(data, null, 2)}`);
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify(data)
+                });
+
+                log(`Response status: ${response.status} ${response.statusText}`);
+                log(`Response headers: ${JSON.stringify([...response.headers.entries()], null, 2)}`);
+
+                let responseData;
+                const contentType = response.headers.get('content-type');
+                
+                if (contentType && contentType.includes('application/json')) {
+                    responseData = await response.json();
+                    log(`Response data: ${JSON.stringify(responseData, null, 2)}`);
+                } else {
+                    const textData = await response.text();
+                    log(`Response text: ${textData}`);
+                    responseData = { message: textData };
+                }
+
+                if (response.ok) {
+                    log('✅ SUCCESS: Registration completed', 'success');
+                } else {
+                    log(`❌ ERROR: ${responseData.message || 'Unknown error'}`, 'error');
+                    if (responseData.errors) {
+                        log(`❌ Detailed errors: ${JSON.stringify(responseData.errors)}`, 'error');
+                    }
+                }
+
+            } catch (error) {
+                log(`💥 EXCEPTION: ${error.message}`, 'error');
+                log(`Stack: ${error.stack}`);
+            }
+        }
+
+        function testFormData() {
+            log('=== FORM DATA TEST ===');
+            
+            // Simulate form data extraction like the real form
+            const formData = new FormData();
+            formData.append('fullName', document.getElementById('debugName').value);
+            formData.append('email', document.getElementById('debugEmail').value);
+            formData.append('password', document.getElementById('debugPassword').value);
+            formData.append('userType', document.getElementById('debugUserType').value);
+            formData.append('terms', 'on'); // Simulate checked checkbox
+
+            const extracted = {
+                name: formData.get('fullName'),
+                email: formData.get('email'),
+                password: formData.get('password'),
+                userType: formData.get('userType'),
+                terms: formData.get('terms')
+            };
+
+            log(`Extracted form data: ${JSON.stringify(extracted, null, 2)}`);
+            
+            // Test validations
+            if (!extracted.name) log('❌ Validation: Name is missing', 'error');
+            if (!extracted.email) log('❌ Validation: Email is missing', 'error');
+            if (!extracted.password) log('❌ Validation: Password is missing', 'error');
+            if (extracted.password && extracted.password.length < 6) log('❌ Validation: Password too short', 'error');
+            if (!extracted.terms) log('❌ Validation: Terms not accepted', 'error');
+            
+            if (extracted.name && extracted.email && extracted.password && 
+                extracted.password.length >= 6 && extracted.terms) {
+                log('✅ All validations passed', 'success');
+            }
+        }
+
+        // Test on page load
+        window.addEventListener('load', () => {
+            log('Debug page loaded');
+            log('Available APIs: fetch=' + (typeof fetch !== 'undefined'));
+        });
+    </script>
+</body>
+</html>

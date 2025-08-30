@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Universal Assignment Tracker</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/analytics.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <div class="logo-icon">📚</div>
+                        <span class="logo-text">Assignment Tracker</span>
+                    </div>
+                </div>
+                
+                <div class="header-center">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search assignments..." id="searchInput">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button class="icon-btn notification-btn">
+                        <span class="icon">🔔</span>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop&crop=face" alt="User" class="user-avatar">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">
+                    <span class="nav-icon">🏠</span>
+                    Dashboard
+                </a>
+                <a href="assignments.html" class="nav-link">
+                    <span class="nav-icon">📋</span>
+                    Assignments
+                </a>
+                <a href="calendar.html" class="nav-link">
+                    <span class="nav-icon">📅</span>
+                    Calendar
+                </a>
+                <a href="analytics.html" class="nav-link active">
+                    <span class="nav-icon">📊</span>
+                    Analytics
+                </a>
+                <a href="connections.html" class="nav-link">
+                    <span class="nav-icon">🔗</span>
+                    Platforms
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <span class="nav-icon">⚙️</span>
+                    Settings
+                </a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="analytics-header">
+                <div class="page-title">
+                    <h1>Analytics Dashboard</h1>
+                    <p>Track your academic performance and productivity</p>
+                </div>
+                
+                <div class="analytics-controls">
+                    <select class="period-select" id="periodSelect">
+                        <option value="7">Last 7 days</option>
+                        <option value="30" selected>Last 30 days</option>
+                        <option value="90">Last 90 days</option>
+                        <option value="365">Last year</option>
+                    </select>
+                    <button class="btn btn-outline" id="exportBtn">Export Report</button>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <!-- Key Metrics -->
+                <div class="metrics-row">
+                    <div class="metric-card">
+                        <div class="metric-icon">✅</div>
+                        <div class="metric-content">
+                            <div class="metric-value">85%</div>
+                            <div class="metric-label">Completion Rate</div>
+                            <div class="metric-change positive">+5% from last month</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">📚</div>
+                        <div class="metric-content">
+                            <div class="metric-value">47</div>
+                            <div class="metric-label">Total Assignments</div>
+                            <div class="metric-change positive">+12 this month</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">⏱️</div>
+                        <div class="metric-content">
+                            <div class="metric-value">2.3h</div>
+                            <div class="metric-label">Avg Time/Assignment</div>
+                            <div class="metric-change negative">-0.5h from last month</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">🔥</div>
+                        <div class="metric-content">
+                            <div class="metric-value">12</div>
+                            <div class="metric-label">Current Streak</div>
+                            <div class="metric-change positive">Personal best!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>Completion Trends</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn active" data-chart="completion">Completion</button>
+                                <button class="chart-btn" data-chart="submissions">Submissions</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="completionChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>Subject Performance</h3>
+                            <div class="legend">
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: #2563eb;"></div>
+                                    <span>Completed</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: #dc2626;"></div>
+                                    <span>Overdue</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: #64748b;"></div>
+                                    <span>Pending</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="subjectChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform Analytics -->
+                <div class="platform-analytics">
+                    <h3>Platform Usage</h3>
+                    <div class="platform-stats">
+                        <div class="platform-stat">
+                            <div class="platform-info">
+                                <div class="platform-badge microsoft">Teams</div>
+                                <span class="platform-name">Microsoft Teams</span>
+                            </div>
+                            <div class="platform-metrics">
+                                <div class="platform-count">18 assignments</div>
+                                <div class="platform-rate">89% completion</div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 89%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="platform-stat">
+                            <div class="platform-info">
+                                <div class="platform-badge classroom">Classroom</div>
+                                <span class="platform-name">Google Classroom</span>
+                            </div>
+                            <div class="platform-metrics">
+                                <div class="platform-count">15 assignments</div>
+                                <div class="platform-rate">93% completion</div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 93%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="platform-stat">
+                            <div class="platform-info">
+                                <div class="platform-badge manual">Manual</div>
+                                <span class="platform-name">Manual Entry</span>
+                            </div>
+                            <div class="platform-metrics">
+                                <div class="platform-count">14 assignments</div>
+                                <div class="platform-rate">71% completion</div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 71%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time Analysis -->
+                <div class="time-analysis">
+                    <h3>Productivity Patterns</h3>
+                    <div class="time-grid">
+                        <div class="time-card">
+                            <h4>Most Productive Day</h4>
+                            <div class="time-value">Tuesday</div>
+                            <div class="time-detail">avg 3.2 assignments</div>
+                        </div>
+
+                        <div class="time-card">
+                            <h4>Peak Hours</h4>
+                            <div class="time-value">2-4 PM</div>
+                            <div class="time-detail">highest completion rate</div>
+                        </div>
+
+                        <div class="time-card">
+                            <h4>Average Session</h4>
+                            <div class="time-value">45 min</div>
+                            <div class="time-detail">per work session</div>
+                        </div>
+
+                        <div class="time-card">
+                            <h4>Weekly Goals</h4>
+                            <div class="time-value">8/10</div>
+                            <div class="time-detail">assignments completed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Achievements -->
+                <div class="achievements-section">
+                    <h3>Recent Achievements</h3>
+                    <div class="achievements-grid">
+                        <div class="achievement-card">
+                            <div class="achievement-icon">🏆</div>
+                            <div class="achievement-content">
+                                <h4>Perfect Week</h4>
+                                <p>Completed all assignments this week</p>
+                                <div class="achievement-date">2 days ago</div>
+                            </div>
+                        </div>
+
+                        <div class="achievement-card">
+                            <div class="achievement-icon">⚡</div>
+                            <div class="achievement-content">
+                                <h4>Speed Runner</h4>
+                                <p>Completed 5 assignments in one day</p>
+                                <div class="achievement-date">1 week ago</div>
+                            </div>
+                        </div>
+
+                        <div class="achievement-card">
+                            <div class="achievement-icon">🔥</div>
+                            <div class="achievement-content">
+                                <h4>Streak Master</h4>
+                                <p>10-day completion streak</p>
+                                <div class="achievement-date">2 weeks ago</div>
+                            </div>
+                        </div>
+
+                        <div class="achievement-card">
+                            <div class="achievement-icon">📈</div>
+                            <div class="achievement-content">
+                                <h4>Improvement</h4>
+                                <p>20% increase in completion rate</p>
+                                <div class="achievement-date">1 month ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <nav class="mobile-nav">
+            <a href="dashboard.html" class="mobile-nav-item">
+                <span class="mobile-nav-icon">🏠</span>
+                <span class="mobile-nav-label">Home</span>
+            </a>
+            <a href="assignments.html" class="mobile-nav-item">
+                <span class="mobile-nav-icon">📋</span>
+                <span class="mobile-nav-label">Tasks</span>
+            </a>
+            <a href="calendar.html" class="mobile-nav-item">
+                <span class="mobile-nav-icon">📅</span>
+                <span class="mobile-nav-label">Calendar</span>
+            </a>
+            <a href="profile.html" class="mobile-nav-item">
+                <span class="mobile-nav-icon">👤</span>
+                <span class="mobile-nav-label">Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/analytics.js"></script>
+</body>
+</html>

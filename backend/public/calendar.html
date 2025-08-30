@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar - Universal Assignment Tracker</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/calendar.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <div class="logo-icon">📚</div>
+                        <span class="logo-text">Assignment Tracker</span>
+                    </div>
+                </div>
+                
+                <div class="header-center">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search assignments..." id="searchInput">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button class="icon-btn notification-btn">
+                        <span class="icon">🔔</span>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop&crop=face" alt="User" class="user-avatar">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">
+                    <span class="nav-icon">🏠</span>
+                    Dashboard
+                </a>
+                <a href="assignments.html" class="nav-link">
+                    <span class="nav-icon">📋</span>
+                    Assignments
+                </a>
+                <a href="calendar.html" class="nav-link active">
+                    <span class="nav-icon">📅</span>
+                    Calendar
+                </a>
+                <a href="analytics.html" class="nav-link">
+                    <span class="nav-icon">📊</span>
+                    Analytics
+                </a>
+                <a href="connections.html" class="nav-link">
+                    <span class="nav-icon">🔗</span>
+                    Platforms
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <span class="nav-icon">⚙️</span>
+                    Settings
+                </a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="calendar-header">
+                <div class="calendar-title">
+                    <h1>Assignment Calendar</h1>
+                    <p>View your assignments by date</p>
+                </div>
+                
+                <div class="calendar-controls">
+                    <div class="month-navigation">
+                        <button class="nav-btn" id="prevMonth">‹</button>
+                        <h2 id="currentMonth">December 2024</h2>
+                        <button class="nav-btn" id="nextMonth">›</button>
+                    </div>
+                    
+                    <div class="view-controls">
+                        <button class="btn btn-outline view-btn active" data-view="month">Month</button>
+                        <button class="btn btn-outline view-btn" data-view="week">Week</button>
+                        <button class="btn btn-outline view-btn" data-view="day">Day</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calendar-container">
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <div class="legend-color overdue"></div>
+                        <span>Overdue</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color due-today"></div>
+                        <span>Due Today</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color upcoming"></div>
+                        <span>Upcoming</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color completed"></div>
+                        <span>Completed</span>
+                    </div>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid">
+                    <div class="calendar-header-row">
+                        <div class="calendar-header-cell">Sun</div>
+                        <div class="calendar-header-cell">Mon</div>
+                        <div class="calendar-header-cell">Tue</div>
+                        <div class="calendar-header-cell">Wed</div>
+                        <div class="calendar-header-cell">Thu</div>
+                        <div class="calendar-header-cell">Fri</div>
+                        <div class="calendar-header-cell">Sat</div>
+                    </div>
+
+                    <div class="calendar-body" id="calendarBody">
+                        <!-- Calendar days will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="calendar-sidebar">
+                    <div class="sidebar-section">
+                        <h3>Today's Assignments</h3>
+                        <div class="today-assignments">
+                            <div class="assignment-item due-today">
+                                <div class="assignment-time">11:59 PM</div>
+                                <div class="assignment-info">
+                                    <h4>Math Homework Ch. 5</h4>
+                                    <div class="assignment-meta">
+                                        <span class="platform-badge classroom">Classroom</span>
+                                        <span class="priority-badge high">High</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>Upcoming Deadlines</h3>
+                        <div class="upcoming-assignments">
+                            <div class="assignment-item upcoming">
+                                <div class="assignment-date">Dec 28</div>
+                                <div class="assignment-info">
+                                    <h4>History Essay</h4>
+                                    <div class="assignment-meta">
+                                        <span class="platform-badge manual">Manual</span>
+                                        <span class="priority-badge medium">Medium</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="assignment-item upcoming">
+                                <div class="assignment-date">Dec 30</div>
+                                <div class="assignment-info">
+                                    <h4>Chemistry Quiz</h4>
+                                    <div class="assignment-meta">
+                                        <span class="platform-badge microsoft">Teams</span>
+                                        <span class="priority-badge low">Low</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="assignment-item upcoming">
+                                <div class="assignment-date">Jan 2</div>
+                                <div class="assignment-info">
+                                    <h4>Programming Project</h4>
+                                    <div class="assignment-meta">
+                                        <span class="platform-badge classroom">Classroom</span>
+                                        <span class="priority-badge medium">Medium</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="btn btn-primary btn-full">Add Assignment</button>
+                            <button class="btn btn-outline btn-full">Sync Platforms</button>
+                            <button class="btn btn-outline btn-full">Export Calendar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <nav class="mobile-nav">
+            <a href="dashboard.html" class="mobile-nav-item">
+                <span class="mobile-nav-icon">🏠</span>
+                <span class="mobile-nav-label">Home</span>
+            </a>
+            <a href="assignments.html" class="mobile-nav-item">
+                <span class="mobile-nav-icon">📋</span>
+                <span class="mobile-nav-label">Tasks</span>
+            </a>
+            <a href="calendar.html" class="mobile-nav-item active">
+                <span class="mobile-nav-icon">📅</span>
+                <span class="mobile-nav-label">Calendar</span>
+            </a>
+            <a href="profile.html" class="mobile-nav-item">
+                <span class="mobile-nav-icon">👤</span>
+                <span class="mobile-nav-label">Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Assignment Details Modal -->
+    <div class="modal" id="assignmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Assignment Details</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="assignmentModalBody">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/calendar.js"></script>
+</body>
+</html>

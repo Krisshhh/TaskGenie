@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Connections - Universal Assignment Tracker</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/connections.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <div class="logo-icon">📚</div>
+                        <span class="logo-text">Assignment Tracker</span>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button class="btn btn-primary" id="syncAllBtn">
+                        <span class="btn-icon">🔄</span>
+                        Sync All
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">
+                    <span class="nav-icon">🏠</span>
+                    Dashboard
+                </a>
+                <a href="assignments.html" class="nav-link">
+                    <span class="nav-icon">📋</span>
+                    Assignments
+                </a>
+                <a href="calendar.html" class="nav-link">
+                    <span class="nav-icon">📅</span>
+                    Calendar
+                </a>
+                <a href="analytics.html" class="nav-link">
+                    <span class="nav-icon">📊</span>
+                    Analytics
+                </a>
+                <a href="connections.html" class="nav-link active">
+                    <span class="nav-icon">🔗</span>
+                    Platforms
+                </a>
+                <a href="settings.html" class="nav-link">
+                    <span class="nav-icon">⚙️</span>
+                    Settings
+                </a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Platform Connections</h1>
+                    <p>Connect your learning platforms to automatically sync assignments</p>
+                </div>
+            </div>
+
+            <div class="connections-grid">
+                <!-- Microsoft Teams -->
+                <div class="platform-card connected" data-platform="teams">
+                    <div class="platform-header">
+                        <div class="platform-info">
+                            <div class="platform-logo">
+                                <div class="platform-badge microsoft large">Teams</div>
+                            </div>
+                            <div>
+                                <h3>Microsoft Teams</h3>
+                                <p>Sync assignments from Teams classes</p>
+                            </div>
+                        </div>
+                        <div class="connection-status">
+                            <div class="status-indicator connected"></div>
+                            <span class="status-text">Connected</span>
+                        </div>
+                    </div>
+
+                    <div class="platform-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">18</div>
+                            <div class="stat-label">Assignments</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Classes</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">2h</div>
+                            <div class="stat-label">Last Sync</div>
+                        </div>
+                    </div>
+
+                    <div class="platform-details">
+                        <div class="connected-account">
+                            <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=32&h=32&fit=crop&crop=face" alt="Account" class="account-avatar">
+                            <div class="account-info">
+                                <div class="account-name">john.student@university.edu</div>
+                                <div class="account-type">Student Account</div>
+                            </div>
+                        </div>
+                        
+                        <div class="sync-settings">
+                            <div class="setting-item">
+                                <label class="checkbox">
+                                    <input type="checkbox" checked>
+                                    <span class="checkmark"></span>
+                                    Auto-sync new assignments
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="checkbox">
+                                    <input type="checkbox" checked>
+                                    <span class="checkmark"></span>
+                                    Sync assignment updates
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    Sync frequency:
+                                    <select class="form-select">
+                                        <option value="15">Every 15 minutes</option>
+                                        <option value="30" selected>Every 30 minutes</option>
+                                        <option value="60">Every hour</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="platform-actions">
+                        <button class="btn btn-outline" id="testTeamsConnection">Test Connection</button>
+                        <button class="btn btn-primary" id="syncTeams">Sync Now</button>
+                        <button class="btn btn-danger" id="disconnectTeams">Disconnect</button>
+                    </div>
+                </div>
+
+                <!-- Google Classroom -->
+                <div class="platform-card connected" data-platform="classroom">
+                    <div class="platform-header">
+                        <div class="platform-info">
+                            <div class="platform-logo">
+                                <div class="platform-badge classroom large">Classroom</div>
+                            </div>
+                            <div>
+                                <h3>Google Classroom</h3>
+                                <p>Sync assignments from Classroom courses</p>
+                            </div>
+                        </div>
+                        <div class="connection-status">
+                            <div class="status-indicator connected"></div>
+                            <span class="status-text">Connected</span>
+                        </div>
+                    </div>
+
+                    <div class="platform-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">15</div>
+                            <div class="stat-label">Assignments</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Courses</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">1h</div>
+                            <div class="stat-label">Last Sync</div>
+                        </div>
+                    </div>
+
+                    <div class="platform-details">
+                        <div class="connected-account">
+                            <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=32&h=32&fit=crop&crop=face" alt="Account" class="account-avatar">
+                            <div class="account-info">
+                                <div class="account-name">john.student@gmail.com</div>
+                                <div class="account-type">Google Account</div>
+                            </div>
+                        </div>
+                        
+                        <div class="sync-settings">
+                            <div class="setting-item">
+                                <label class="checkbox">
+                                    <input type="checkbox" checked>
+                                    <span class="checkmark"></span>
+                                    Auto-sync new assignments
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="checkbox">
+                                    <input type="checkbox">
+                                    <span class="checkmark"></span>
+                                    Sync grades and feedback
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label>
+                                    Sync frequency:
+                                    <select class="form-select">
+                                        <option value="15">Every 15 minutes</option>
+                                        <option value="30" selected>Every 30 minutes</option>
+                                        <option value="60">Every hour</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="platform-actions">
+                        <button class="btn btn-outline" id="testClassroomConnection">Test Connection</button>
+                        <button class="btn btn-primary" id="syncClassroom">Sync Now</button>
+                        <button class="btn btn-danger" id="disconnectClassroom">Disconnect</button>
+                    </div>
+                </div>
+
+                <!-- Moodle -->
+                <div class="platform-card coming-soon" data-platform="moodle">
+                    <div class="platform-header">
+                        <div class="platform-info">
+                            <div class="platform-logo">
+                                <div class="platform-badge moodle large">Moodle</div>
+                            </div>
+                            <div>
+                                <h3>Moodle</h3>
+                                <p>Connect to your institution's Moodle</p>
+                            </div>
+                        </div>
+                        <div class="connection-status">
+                            <div class="status-indicator coming-soon"></div>
+                            <span class="status-text">Coming Soon</span>
+                        </div>
+                    </div>
+
+                    <div class="platform-description">
+                        <p>We're working on Moodle integration! This feature will allow you to sync course assignments, deadlines, and materials.</p>
+                        <ul class="feature-list">
+                            <li>🔄 Automatic assignment sync</li>
+                            <li>🔄 Due date reminders</li>
+                            <li>🔄 Grade tracking</li>
+                            <li>🔄 Course materials</li>
+                        </ul>
+                    </div>
+
+                    <div class="platform-actions">
+                        <button class="btn btn-disabled btn-full" disabled>
+                            <span class="btn-icon">🚧</span>
+                            Coming Soon
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Canvas -->
+                <div class="platform-card coming-soon" data-platform="canvas">
+                    <div class="platform-header">
+                        <div class="platform-info">
+                            <div class="platform-logo">
+                                <div class="platform-badge canvas large">Canvas</div>
+                            </div>
+                            <div>
+                                <h3>Canvas LMS</h3>
+                                <p>Connect to your Canvas learning management system</p>
+                            </div>
+                        </div>
+                        <div class="connection-status">
+                            <div class="status-indicator coming-soon"></div>
+                            <span class="status-text">Coming Soon</span>
+                        </div>
+                    </div>
+
+                    <div class="platform-description">
+                        <p>Canvas integration is in development! Soon you'll be able to sync assignments, quizzes, and course content automatically.</p>
+                        <ul class="feature-list">
+                            <li>🔄 Assignment synchronization</li>
+                            <li>🔄 Quiz and exam tracking</li>
+                            <li>🔄 Submission status updates</li>
+                            <li>🔄 Calendar integration</li>
+                        </ul>
+                    </div>
+
+                    <div class="platform-actions">
+                        <button class="btn btn-disabled btn-full" disabled>
+                            <span class="btn-icon">🚧</span>
+                            Coming Soon
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Blackboard -->
+                <div class="platform-card coming-soon" data-platform="blackboard">
+                    <div class="platform-header">
+                        <div class="platform-info">
+                            <div class="platform-logo">
+                                <div class="platform-badge blackboard large">Blackboard</div>
+                            </div>
+                            <div>
+                                <h3>Blackboard Learn</h3>
+                                <p>Sync with Blackboard course content</p>
+                            </div>
+                        </div>
+                        <div class="connection-status">
+                            <div class="status-indicator coming-soon"></div>
+                            <span class="status-text">Coming Soon</span>
+                        </div>
+                    </div>
+
+                    <div class="platform-description">
+                        <p>Blackboard Learn integration is on our roadmap! This will enable tracking assignments and course activities from your institution.</p>
+                        <ul class="feature-list">
+                            <li>🔄 Course assignment sync</li>
+                            <li>🔄 Discussion board tracking</li>
+                            <li>🔄 Grade book integration</li>
+                            <li>🔄 Content library access</li>
+                        </ul>
+                    </div>
+
+                    <div class="platform-actions">
+                        <button class="btn btn-disabled btn-full" disabled>
+                            <span class="btn-icon">🚧</span>
+                            Coming Soon
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sync-history">
+                <h3>Recent Sync Activity</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon success">✓</div>
+                        <div class="activity-content">
+                            <div class="activity-title">Microsoft Teams sync completed</div>
+                            <div class="activity-details">3 new assignments added, 2 updated</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon success">✓</div>
+                        <div class="activity-content">
+                            <div class="activity-title">Google Classroom sync completed</div>
+                            <div class="activity-details">1 new assignment added</div>
+                            <div class="activity-time">3 hours ago</div>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon warning">⚠</div>
+                        <div class="activity-content">
+                            <div class="activity-title">Microsoft Teams connection issue</div>
+                            <div class="activity-details">Authentication token expired, reconnection needed</div>
+                            <div class="activity-time">1 day ago</div>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <div class="activity-icon success">✓</div>
+                        <div class="activity-content">
+                            <div class="activity-title">Full sync completed</div>
+                            <div class="activity-details">All platforms synchronized successfully</div>
+                            <div class="activity-time">2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <nav class="mobile-nav">
+            <a href="dashboard.html" class="mobile-nav-item">
+                <span class="mobile-nav-icon">🏠</span>
+                <span class="mobile-nav-label">Home</span>
+            </a>
+            <a href="assignments.html" class="mobile-nav-item">
+                <span class="mobile-nav-icon">📋</span>
+                <span class="mobile-nav-label">Tasks</span>
+            </a>
+            <a href="calendar.html" class="mobile-nav-item">
+                <span class="mobile-nav-icon">📅</span>
+                <span class="mobile-nav-label">Calendar</span>
+            </a>
+            <a href="profile.html" class="mobile-nav-item">
+                <span class="mobile-nav-icon">👤</span>
+                <span class="mobile-nav-label">Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Connection Modal -->
+    <div class="modal" id="connectionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Connect Platform</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content based on platform -->
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/connections.js"></script>
+</body>
+</html>
